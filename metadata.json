@@ -1,0 +1,6 @@
+{
+  "name": "UTAMU Tech Clubs Hub",
+  "description": "Unified portal for Universal Technology and Management University's tech and development communities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
