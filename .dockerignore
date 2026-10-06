@@ -1,0 +1,47 @@
+# Keep the build context small and prevent host artefacts from leaking into
+# the image. Anything listed here is excluded from the "COPY" steps in the
+# Dockerfile, which keeps the context small and makes builds faster.
+
+# Dependencies are reinstalled inside the image with `npm ci`, so shipping the
+# host's node_modules would be redundant and platform-specific (it may contain
+# Windows binaries that will not run on Linux).
+node_modules
+
+# Build output - regenerated inside the image by `npm run build`.
+dist
+
+# Version control and editor metadata
+.git
+.gitignore
+.gitattributes
+.vscode
+.idea
+
+# Cloud credentials and local secrets must never be baked into an image.
+.env
+.env.*
+!.env.example
+
+# Logs, coverage output and caches
+*.log
+coverage
+.vite
+.cache
+
+# Documentation and deployment notes are not needed at runtime.
+*.md
+docs
+!README.md
+
+# Platform metadata files
+metadata.json
+
+# NOTE: Dockerfile and .dockerignore are excluded safely because Docker reads
+# them directly rather than through the build context. nginx.conf must NOT be
+# listed here - stage 2 copies it into the image with
+# "COPY nginx.conf /etc/nginx/conf.d/default.conf", so excluding it would fail
+# the build.
+
+# OS cruft
+.DS_Store
+Thumbs.db
