@@ -1,0 +1,49 @@
+name: CD
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to S3
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.9.8'
+          terraform_wrapper: false
+      - name: Terraform init
+        run: terraform init
+        working-directory: cloud-coursework/terraform
+      - name: Terraform apply
+        run: terraform apply -auto-approve
+        working-directory: cloud-coursework/terraform
+      - name: Capture bucket name
+        id: website
+        run: echo "bucket=$(terraform output -raw bucket_id)" >> "$GITHUB_OUTPUT"
+        working-directory: cloud-coursework/terraform
+      - name: Sync app files to S3
+        run: |
+          aws s3 sync ./cloud-coursework/app "s3://${{ steps.website.outputs.bucket }}" \
+            --delete \
+            --exclude "tests/*" \
+            --exclude "package.json" \
+            --exclude "package-lock.json" \
+            --exclude "node_modules/*"
+      - name: Show live URL
+        run: |
+          echo "Live website: $(terraform output -raw website_endpoint)"
+        working-directory: cloud-coursework/terraform

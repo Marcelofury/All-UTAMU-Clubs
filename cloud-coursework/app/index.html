@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cloud DevOps Student Task &amp; Course Tracker — a static S3-hosted coursework application." />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Cloud DevOps · Student Task &amp; Course Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">CD</span>
+        <div>
+          <p class="brand-title">Cloud DevOps Tracker</p>
+          <p class="brand-subtitle">Student Task &amp; Course Tracker</p>
+        </div>
+      </div>
+      <span class="version-badge" data-version-badge>Version: v1.0.0 | Build: #100</span>
+    </div>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <div class="container nav-inner">
+        <a class="nav-link is-active" href="#dashboard" data-nav="dashboard">Dashboard Overview</a>
+        <a class="nav-link" href="#task-manager" data-nav="task-manager">Task Manager</a>
+        <a class="nav-link" href="#system-info" data-nav="system-info">System &amp; Deployment Info</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <section id="dashboard" class="view is-active" aria-labelledby="dashboard-title">
+      <div class="section-heading">
+        <p class="eyebrow">Section 01 / Overview</p>
+        <h1 id="dashboard-title">Dashboard Overview</h1>
+        <p class="lede">A live summary of your coursework workload. Counters update the moment tasks change in the Task Manager.</p>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card">
+          <p class="stat-label">Total tasks</p>
+          <p class="stat-value" id="stat-total">0</p>
+          <p class="stat-hint">Tracked in this browser</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Active</p>
+          <p class="stat-value stat-value--active" id="stat-active">0</p>
+          <p class="stat-hint">Still to complete</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Completed</p>
+          <p class="stat-value stat-value--done" id="stat-completed">0</p>
+          <p class="stat-hint">Nice work</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Completion</p>
+          <p class="stat-value" id="stat-percent">0%</p>
+          <p class="stat-hint">Of all tracked tasks</p>
+        </article>
+      </div>
+
+      <div class="panel status-panel">
+        <div class="panel-heading">
+          <h2>Status summary</h2>
+          <span class="pill" id="status-label">Ready</span>
+        </div>
+        <div class="progress-track" id="progress-bar" role="progressbar" aria-label="Task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="status-copy" id="status-summary">No tasks yet. Add your first task in the Task Manager.</p>
+        <a class="button-link" href="#task-manager">Open Task Manager <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section id="task-manager" class="view" aria-labelledby="tasks-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">Section 02 / Tasks</p>
+        <h1 id="tasks-title">Task Manager</h1>
+        <p class="lede">Add, filter, complete and delete tasks. Everything is saved locally with <code>localStorage</code> — no backend required.</p>
+      </div>
+
+      <form id="task-form" class="task-form">
+        <label for="task-input">New task</label>
+        <div class="form-row">
+          <input id="task-input" name="title" type="text" maxlength="120" placeholder="e.g. Review Terraform plan output" required autocomplete="off" />
+          <button type="submit" class="button-primary">Add task</button>
+        </div>
+      </form>
+
+      <div class="filter-bar" role="group" aria-label="Filter tasks">
+        <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-button" data-filter="active" aria-pressed="false">Active</button>
+        <button type="button" class="filter-button" data-filter="completed" aria-pressed="false">Completed</button>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-state" class="empty-state">No tasks match the current filter.</p>
+    </section>
+
+    <section id="system-info" class="view" aria-labelledby="system-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">Section 03 / Platform</p>
+        <h1 id="system-title">System &amp; Deployment Info</h1>
+        <p class="lede">How this static site is built, versioned and delivered to AWS S3 by GitHub Actions.</p>
+      </div>
+
+      <div class="info-grid">
+        <article class="panel">
+          <h2>Build metadata</h2>
+          <dl class="meta-list">
+            <dt>Application</dt><dd>Cloud DevOps Student Task &amp; Course Tracker</dd>
+            <dt>Release</dt><dd>v1.0.0 (Build #100)</dd>
+            <dt>Runtime</dt><dd>Static HTML, CSS and ES modules</dd>
+            <dt>Storage</dt><dd>localStorage (browser only)</dd>
+            <dt>Test runner</dt><dd>node --test (zero dependencies)</dd>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <h2>Deployment architecture</h2>
+          <ol class="flow-list">
+            <li>Developer pushes to GitHub</li>
+            <li>GitHub Actions runs CI on pull requests</li>
+            <li>Terraform provisions and validates infrastructure</li>
+            <li>AWS S3 serves the static website</li>
+            <li>User browser loads the live site</li>
+          </ol>
+          <p class="small-copy">Remote state: <code>s3://my-coursework-tfstate-2026/coursework/terraform.tfstate</code></p>
+        </article>
+
+        <article class="panel">
+          <h2>Pipeline behaviour</h2>
+          <ul class="bullet-list">
+            <li><strong>CI</strong> — <code>npm test</code> plus <code>terraform fmt -check</code>, <code>init -backend=false</code> and <code>validate</code>.</li>
+            <li><strong>CD</strong> — <code>terraform apply</code> then <code>aws s3 sync</code> uploads the <code>app/</code> folder.</li>
+            <li><strong>Live update</strong> — changing the version badge on <code>main</code> redeploys automatically in seconds.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Cloud DevOps Student Task &amp; Course Tracker · Built for the cloud coursework demo</p>
+      <span class="version-badge" data-version-badge>Version: v1.0.0 | Build: #100</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
