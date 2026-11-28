@@ -1,0 +1,10 @@
+{
+  "name": "cloud-devops-coursework-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static Cloud DevOps Student Task & Course Tracker with zero-dependency node:test tests",
+  "scripts": {
+    "test": "node --test"
+  }
+}

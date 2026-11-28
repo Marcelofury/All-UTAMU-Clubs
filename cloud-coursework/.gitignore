@@ -1,0 +1,5 @@
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+app/node_modules/
+.DS_Store
