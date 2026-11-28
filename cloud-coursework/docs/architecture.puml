@@ -1,0 +1,54 @@
+@startuml
+!theme plain
+title Cloud DevOps Coursework - Architecture
+
+actor "Developer" as Developer
+actor "User Browser" as Browser
+
+package "GitHub" as GitHub {
+  artifact "Repository: All-UTAMU-Clubs\nfolder: cloud-coursework/" as Repo
+  artifact "Secrets\nAWS_ACCESS_KEY_ID\nAWS_SECRET_ACCESS_KEY\nAWS_REGION=eu-north-1" as Secrets
+}
+
+package "GitHub Actions" as Actions {
+  rectangle "CI workflow\ntrigger: pull_request to main" as CI
+  rectangle "test-app\nnpm test (Node 20)" as Test
+  rectangle "validate-terraform\nfmt -check / init -backend=false / validate" as Validate
+  rectangle "CD workflow\ntrigger: push to main" as CD
+  rectangle "Terraform CLI 1.9.8" as Terraform
+  rectangle "aws s3 sync\n--delete + excludes" as Sync
+}
+
+package "AWS eu-north-1" as AWS {
+  database "S3 remote state\nmy-coursework-tfstate-2026\ncoursework/terraform.tfstate" as State
+  node "S3 website bucket\nall-utamu-clubs-coursework-app-2026" as Website
+  rectangle "Bucket policy\npublic s3:GetObject" as Policy
+}
+
+Developer --> Repo : commit + push
+Repo --> CI : pull request
+CI --> Test
+CI --> Validate
+Repo --> CD : merge to main
+Secrets --> CD : credentials
+CD --> Terraform : init + apply
+Validate --> Terraform : validate
+Terraform --> State : read / write state
+State --> Terraform : versioned remote state
+Terraform --> Website : provisions
+CD --> Sync
+Sync --> Website : upload index.html, styles.css, app.js
+Website --> Policy : attached
+Browser --> Website : HTTP GET
+Website --> Browser : static site
+
+note bottom of State
+  Created manually with versioning.
+  Never committed to Git.
+end note
+
+note bottom of CI
+  Both jobs must be green before merge.
+end note
+
+@enduml

@@ -51,6 +51,7 @@ This repository contains two related deliverables:
 - [Report notes (Markdown)](cloud-coursework/docs/REPORT_NOTES.md)
 - [Report notes (Word)](cloud-coursework/docs/Report_Notes.docx)
 - [Coursework README](cloud-coursework/README.md)
+- [Architecture diagram (PlantUML)](cloud-coursework/docs/architecture.puml)
 - [ECS deployment report](docs/DEPLOYMENT_REPORT.md)
 
 ## GitHub Actions secrets

@@ -188,7 +188,7 @@ _Paste CloudShell screenshot showing the grep/curl output for v1.0.1. Suggested 
 
 ## 6. Architecture diagram
 
-Draw this in draw.io and paste the exported image into the area below:
+PlantUML source: [`architecture.puml`](architecture.puml). Draw the same flow in draw.io and paste the exported image into the area below:
 
 `Developer → GitHub → GitHub Actions (CI/CD) → Terraform → AWS S3 → User Browser`
 
