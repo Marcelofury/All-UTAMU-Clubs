@@ -17,7 +17,7 @@ jobs:
           node-version: '20'
       - name: Run unit tests
         run: npm test
-        working-directory: app
+        working-directory: cloud-coursework/app
 
   validate-terraform:
     name: Validate Terraform
@@ -31,10 +31,10 @@ jobs:
           terraform_version: '1.9.8'
       - name: Check formatting
         run: terraform fmt -check
-        working-directory: terraform
+        working-directory: cloud-coursework/terraform
       - name: Initialise without backend
         run: terraform init -backend=false
-        working-directory: terraform
+        working-directory: cloud-coursework/terraform
       - name: Validate configuration
         run: terraform validate
-        working-directory: terraform
+        working-directory: cloud-coursework/terraform

@@ -7,24 +7,28 @@ The written report material lives in [`docs/REPORT_NOTES.md`](docs/REPORT_NOTES.
 ## Repository layout
 
 ```
-cloud-coursework/
-├── app/                        # Static website (no build step, no runtime dependencies)
-│   ├── index.html              # Three sections + v1.0.0 badges in header and footer
-│   ├── styles.css              # Responsive dark theme
-│   ├── app.js                  # ES module: testable logic + guarded DOM initialisation
-│   ├── package.json            # "test": "node --test" — zero dependencies
-│   └── tests/app.test.js       # HTML structure, version badges and task logic tests
-├── terraform/
-│   ├── providers.tf            # AWS provider + S3 remote backend
-│   ├── variables.tf            # aws_region, bucket_name, environment
-│   ├── main.tf                 # Bucket, website config, public access block, policy
-│   └── outputs.tf              # website_endpoint and bucket_id
-├── .github/workflows/
+All-UTAMU-Clubs/
+├── .github/workflows/          # GitHub only detects workflows at the repository root
 │   ├── ci.yml                  # PR → npm test + terraform fmt/init -backend=false/validate
 │   └── cd.yml                  # push main → terraform apply + aws s3 sync
-├── docs/REPORT_NOTES.md        # Task 1, Task 3 and demo script
-└── README.md
+└── cloud-coursework/
+    ├── app/                    # Static website (no build step, no runtime dependencies)
+    │   ├── index.html          # Three sections + v1.0.0 badges in header and footer
+    │   ├── styles.css          # Responsive dark theme
+    │   ├── app.js              # ES module: testable logic + guarded DOM initialisation
+    │   ├── package.json        # "test": "node --test" — zero dependencies
+    │   └── tests/app.test.js   # HTML structure, version badges and task logic tests
+    ├── terraform/
+    │   ├── providers.tf        # AWS provider + S3 remote backend
+    │   ├── variables.tf        # aws_region, bucket_name, environment
+    │   ├── main.tf             # Bucket, website config, public access block, policy
+    │   └── outputs.tf          # website_endpoint and bucket_id
+    ├── docs/REPORT_NOTES.md    # Task 1, Task 3 and demo script
+    ├── README.md
+    └── .gitignore
 ```
+
+The root workflows use `cloud-coursework/app` and `cloud-coursework/terraform` as their working directories. If this folder is later split into a standalone repo, move the workflows into that repo's `.github/workflows/` and change the paths back to `app/` and `terraform/`.
 
 ## Prerequisites
 
@@ -67,18 +71,11 @@ To upload the site manually (normally CD does this):
 aws s3 sync ./app "s3://$(terraform -chdir=terraform output -raw bucket_id)" --delete --exclude "tests/*" --exclude "package.json" --exclude "package-lock.json" --exclude "node_modules/*"
 ```
 
-## 3. Create the GitHub repository and push
+## 3. GitHub setup
 
-From this folder:
+This project is committed to `Marcelofury/All-UTAMU-Clubs` on branch `feat/setup`. The CI/CD workflows are at the **repository root** (`.github/workflows/`) because GitHub does not detect nested workflow files.
 
-```powershell
-git init
-git add .
-git commit -m "Initial cloud DevOps coursework project"
-gh repo create Marcelofury/cloud-devops-coursework --public --source=. --remote=origin --push
-```
-
-Then add the three secrets used by the CD workflow (each command prompts for the value):
+Add the three secrets used by the CD workflow in **Settings → Secrets and variables → Actions** (or with `gh` after `gh auth login`; each command prompts for the value):
 
 ```powershell
 gh secret set AWS_ACCESS_KEY_ID
@@ -91,7 +88,7 @@ Use `eu-north-1` for the `AWS_REGION` secret.
 ## 4. Exercise the pipeline
 
 ```powershell
-git checkout -b feat/setup
+git checkout feat/setup
 git push -u origin feat/setup
 gh pr create --fill --base main --head feat/setup
 ```
@@ -107,7 +104,7 @@ Change every `v1.0.0` in `app/index.html` to `v1.0.1`, commit to `main`, wait ~3
 | Workflow | Trigger | Jobs |
 |---|---|---|
 | `ci.yml` | `pull_request` → `main` | `test-app` (`npm test` on Node 20), `validate-terraform` (`fmt -check`, `init -backend=false`, `validate`) |
-| `cd.yml` | `push` → `main` | Configure AWS credentials from secrets, `terraform init`, `terraform apply -auto-approve`, read `bucket_id`, `aws s3 sync ./app` with test/package files excluded |
+| `cd.yml` | `push` → `main` | Configure AWS credentials from secrets, `terraform init`, `terraform apply -auto-approve`, read `bucket_id`, `aws s3 sync ./cloud-coursework/app` with test/package files excluded |
 
 CI never needs AWS credentials because `init -backend=false` skips backend access. CD consumes `terraform output -raw bucket_id` instead of duplicating the bucket name, and uses `terraform_wrapper: false` so `-raw` output is not polluted by the setup action.
 

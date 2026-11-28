@@ -100,6 +100,8 @@ The state file is therefore `s3://my-coursework-tfstate-2026/coursework/terrafor
 
 ## Task 4 — CI/CD evidence checklist
 
+In this repository the workflow files are at the **repository root** (`.github/workflows/`) because GitHub does not detect nested workflow files. Their working directories are `cloud-coursework/app` and `cloud-coursework/terraform`.
+
 Capture these screenshots for the report:
 
 | Evidence | Where to capture |

@@ -27,17 +27,17 @@ jobs:
           terraform_wrapper: false
       - name: Terraform init
         run: terraform init
-        working-directory: terraform
+        working-directory: cloud-coursework/terraform
       - name: Terraform apply
         run: terraform apply -auto-approve
-        working-directory: terraform
+        working-directory: cloud-coursework/terraform
       - name: Capture bucket name
         id: website
         run: echo "bucket=$(terraform output -raw bucket_id)" >> "$GITHUB_OUTPUT"
-        working-directory: terraform
+        working-directory: cloud-coursework/terraform
       - name: Sync app files to S3
         run: |
-          aws s3 sync ./app "s3://${{ steps.website.outputs.bucket }}" \
+          aws s3 sync ./cloud-coursework/app "s3://${{ steps.website.outputs.bucket }}" \
             --delete \
             --exclude "tests/*" \
             --exclude "package.json" \
@@ -46,4 +46,4 @@ jobs:
       - name: Show live URL
         run: |
           echo "Live website: $(terraform output -raw website_endpoint)"
-        working-directory: terraform
+        working-directory: cloud-coursework/terraform
