@@ -2,7 +2,7 @@
 
 A production-style coursework project: a responsive **Cloud DevOps Student Task & Course Tracker** served from **Amazon S3**, provisioned with **Terraform** using an **S3 remote backend**, and delivered by **GitHub Actions** CI/CD.
 
-The written report material lives in [`docs/REPORT_NOTES.md`](docs/REPORT_NOTES.md).
+The final group report (with screenshot placeholders) is [`docs/REPORT.md`](docs/REPORT.md); supporting notes are in [`docs/REPORT_NOTES.md`](docs/REPORT_NOTES.md).
 
 ## Repository layout
 

@@ -1,5 +1,7 @@
 # Report Notes — Cloud DevOps Coursework
 
+Final group report with screenshot placeholders: [`REPORT.md`](REPORT.md).
+
 Project: **Cloud DevOps Student Task & Course Tracker** — a static single-page application delivered with Terraform (Infrastructure as Code) and GitHub Actions (CI/CD) to Amazon S3.
 
 This file contains the material you can quote directly in the written report for **Task 1 (requirements and AWS service justification)**, **Task 3 (Terraform state management)** and the **Task 4 live demo script**.
