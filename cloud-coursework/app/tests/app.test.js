@@ -16,7 +16,7 @@ import {
 } from "../app.js";
 
 const html = readFileSync(fileURLToPath(new URL("../index.html", import.meta.url)), "utf8");
-const BADGE = "Version: v1.0.0 | Build: #100";
+const BADGE = "Version: v1.0.1 | Build: #100";
 
 function sectionBetween(tag) {
   return html.match(new RegExp(`<${tag}\\b[\\s\\S]*?<\\/${tag}>`))?.[0] ?? "";
@@ -46,7 +46,8 @@ test("index.html contains the three interactive sections", () => {
 test("version badge is present in both header and footer", () => {
   assert.ok(sectionBetween("header").includes(BADGE), "header badge missing");
   assert.ok(sectionBetween("footer").includes(BADGE), "footer badge missing");
-  assert.ok((html.match(/Version: v1\.0\.0 \| Build: #100/g) ?? []).length >= 2);
+  const badgePattern = new RegExp(BADGE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+  assert.ok((html.match(badgePattern) ?? []).length >= 2);
 });
 
 test("task manager markup exposes form, filters and list", () => {
